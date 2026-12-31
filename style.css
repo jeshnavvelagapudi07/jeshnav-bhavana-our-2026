@@ -25,3 +25,4 @@ article{max-width:650px;text-align:left;margin:auto;background:#fffaf1;padding:6
 dialog{position:fixed;width:100%;height:100%;max-width:none;max-height:none;border:0;background:#250914fa;color:white;padding:0}dialog img{width:100%;height:84svh;object-fit:contain;margin:4svh auto 0}dialog button{position:absolute;top:45%;padding:6px 17px;font-size:28px;background:#421323ba}#prev{left:4px}#next,#closePhoto{right:4px}#closePhoto{top:5px}
 @media(max-width:680px){.gallery{columns:2;column-gap:14px}#wall,#films{grid-template-columns:1fr 1fr;gap:14px}#films video:last-child{grid-column:1/3;width:60%;margin:auto}#notes{grid-template-columns:1fr;gap:15px}article{padding:36px 27px}figcaption{font-size:19px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+figure img{height:auto}

@@ -1,3 +1,4 @@
+const sizes=[[1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1920, 1440], [1440, 1920], [1440, 1920], [1920, 1440], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1254, 1254], [1920, 1440], [1118, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920]]
 const $=s=>document.querySelector(s),motion=!matchMedia('(prefers-reduced-motion: reduce)').matches
 const chapters=[
 ['Just the two of us',[16,1,14,5,32,20,0,11,31]],
@@ -6,7 +7,7 @@ const chapters=[
 ['Closer still',[36,8,37,10,17,6,12,34,4]]]
 const captions=['Just us','You and that mirror','A little closer','Even the light loves you','Stay right here','My favourite hug','Side by side','Caught smiling','All the way in','One more second','Just look at us','In our own world','Still my favourite','No peeking','My kind of sunshine','I see you','This one’s a keeper','A little family of smiles','Soft as a daydream','Those eyes','Two happy faces','Hiding that smile','Pretty in pink','A little mischief','Every little detail','I like us like this','Wrapped up in you','Shy little smile','There it is','So proud of you','Dino-sized love','Cheek to cheek','All dressed up','The boy who loves you','As close as possible','Hold on tight','My happy place','Better together']
 const order=chapters.flatMap(c=>c[1])
-const card=i=>'<figure tabindex="0" role="button" data-i="'+i+'"><img loading="lazy" src="m/p'+i+'.webp" alt="'+captions[i]+'"><figcaption>'+captions[i]+'</figcaption></figure>'
+const card=i=>'<figure tabindex="0" role="button" data-i="'+i+'"><img width="'+sizes[i][0]+'" height="'+sizes[i][1]+'" loading="lazy" src="m/p'+i+'.webp" alt="'+captions[i]+'"><figcaption>'+captions[i]+'</figcaption></figure>'
 $('main').innerHTML=chapters.map(([title,ids],i)=>'<section><small>Chapter 0'+(i+1)+'</small><h2>'+title+'</h2><div class="gallery">'+ids.map(card).join('')+'</div></section>').join('')
 $('aside').innerHTML='<div>'+('　Jeshnav ♥ Bhavana ♥ 2026　').repeat(24)+'</div>'
 const dialog=$('dialog')
