@@ -1,16 +1,22 @@
-const sizes=[[1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1920, 1440], [1440, 1920], [1440, 1920], [1920, 1440], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1254, 1254], [1920, 1440], [1118, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920]]
+const sizes=[[1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1920, 1440], [1440, 1920], [1440, 1920], [1920, 1440], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1254, 1254], [1920, 1440], [1118, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1920, 1440], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920], [1440, 1920]]
 const $=s=>document.querySelector(s),motion=!matchMedia('(prefers-reduced-motion: reduce)').matches
 const chapters=[
-['Just the two of us',[16,1,14,5,32,20,0,11,31]],
-['My favourite view',[3,19,22,28,29,21,24,18,26,23,27]],
-['A little bit silly',[13,30,7,15,33,25,9,35,2]],
-['Closer still',[36,8,37,10,17,6,12,34,4]]]
-const captions=['Just us','You and that mirror','A little closer','Even the light loves you','Stay right here','My favourite hug','Side by side','Caught smiling','All the way in','One more second','Just look at us','In our own world','Still my favourite','No peeking','My kind of sunshine','I see you','This one’s a keeper','A little family of smiles','Soft as a daydream','Those eyes','Two happy faces','Hiding that smile','Pretty in pink','A little mischief','Every little detail','I like us like this','Wrapped up in you','Shy little smile','There it is','So proud of you','Dino-sized love','Cheek to cheek','All dressed up','The boy who loves you','As close as possible','Hold on tight','My happy place','Better together']
+['Just the two of us',[12,43,16,1,14,5,32,20,44,11,31]],
+['My favourite view',[3,19,39,22,28,29,21,24,18,26,23,27]],
+['You & the roses',[42,40,41]],
+['A little bit silly',[13,30,7,46,15,33,25,9,35,2]],
+['Closer still',[36,8,37,45,10,17,6,0,34,4,38]]]
+const captions=['Just us','You and that mirror','A little closer','Even the light loves you','Stay right here','My favourite hug','Side by side','Caught smiling','All the way in','One more second','Just look at us','In our own world','My shoulder is yours','No peeking','My kind of sunshine','I see you','This one’s a keeper','A little family of smiles','Soft as a daydream','Those eyes','Two happy faces','Hiding that smile','Pretty in pink','A little mischief','Every little detail','I like us like this','Wrapped up in you','Shy little smile','There it is','So proud of you','Dino-sized love','Cheek to cheek','All dressed up','The boy who loves you','As close as possible','Hold on tight','My happy place','Better together',
+'My hand knows where to go','Number three, first in my heart',
+'You looked at the roses','I looked at you','I can still see you hiding',
+'Even in a tiny reflection','Your phone, my favourite view',
+'Can we stay like this?','You take the picture, I’ll hold you']
 const order=chapters.flatMap(c=>c[1])
 const card=i=>'<figure tabindex="0" role="button" data-i="'+i+'"><img width="'+sizes[i][0]+'" height="'+sizes[i][1]+'" loading="lazy" src="m/p'+i+'.webp" alt="'+captions[i]+'"><figcaption>'+captions[i]+'</figcaption></figure>'
 $('main').innerHTML=chapters.map(([title,ids],i)=>'<section><small>Chapter 0'+(i+1)+'</small><h2>'+title+'</h2><div class="gallery">'+ids.map(card).join('')+'</div></section>').join('')
 $('aside').innerHTML='<div>'+('　Jeshnav ♥ Bhavana ♥ 2026　').repeat(24)+'</div>'
 const dialog=$('dialog')
+$('main section:nth-child(3)').append($('#roseLetter'))
 let pos,startX
 function show(n){
  pos=(n+order.length)%order.length
@@ -38,7 +44,12 @@ shuffle()
 const row=(values,labels)=>values.map((v,i)=>'<div><strong>'+v+'</strong>'+labels[i]+'</div>').join('')
 function tick(){
  let now=new Date(),end=new Date(now.getFullYear(),0,8)
+ const startYear=2026
+ const today=now.getMonth()===0 && now.getDate()===8 && now.getFullYear()>startYear
  if(end<=now)end.setFullYear(end.getFullYear()+1)
+ const first=end.getFullYear()===startYear+1
+ $('#milestone').textContent=today?'Happy anniversary, Bhavana ♥':(first?'Our first anniversary':'Our next anniversary')+' · 8 January '+end.getFullYear()
+ $('#timer').style.display=today?'none':''
  let t=Math.ceil((end-now)/1000)
  $('#timer').innerHTML=row([Math.floor(t/86400),Math.floor(t/3600)%24,Math.floor(t/60)%60,t%60].map(v=>String(v).padStart(2,'0')),['Days','Hours','Minutes','Seconds'])
 }
@@ -76,6 +87,14 @@ function burst(el,count=18){
 if(motion){
  for(let i=0;i<14;i++)document.body.insertAdjacentHTML('beforeend','<span aria-hidden="true" class="petal" style="left:'+Math.random()*95+'%;animation-duration:'+(12+Math.random()*15)+'s;animation-delay:-'+Math.random()*25+'s">♥</span>')
  addEventListener('scroll',()=>{if(scrollY<innerHeight)$('header img').style.transform='translateY('+scrollY*.14+'px)'})
+}
+$('#spotify').onclick=()=>music(false)
+$('#roseNote').onclick=e=>{
+ const note=$('#dedication')
+ note.hidden=!note.hidden
+ e.currentTarget.setAttribute('aria-expanded',String(!note.hidden))
+ e.currentTarget.textContent=note.hidden?'A note tucked in the roses ♡':'Fold the note'
+ if(!note.hidden)burst(e.currentTarget)
 }
 const intro=$('#intro')
 intro.onclick=()=>{
